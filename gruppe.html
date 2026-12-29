@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Einladung · SweetSpot</title>
+<meta name="robots" content="noindex"><style>.gross{display:inline-block;background:#F5EDDB;color:#0D261F;font-weight:600;text-decoration:none;border-radius:99px;padding:.95rem 1.7rem;margin-top:.6rem}</style>
+<link rel="preload" href="schriften/instrument-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="schriften/schrift.css"><link rel="stylesheet" href="seite.css"><link rel="icon" href="bilder/icon.png"><link rel="apple-touch-icon" href="bilder/icon.png"><meta name="theme-color" content="#0D261F"></head><body>
+<header class="kopf"><a href="index.html"><img src="bilder/icon.png" width="38" height="38" alt="">SweetSpot</a><a href="hilfe.html">Hilfe</a></header>
+<h1>Du bist eingeladen</h1>
+<p>Jemand möchte sich mit dir in SweetSpot messen.</p>
+<p><a id="auf" class="gross" href="index.html">In SweetSpot öffnen</a></p>
+<h2>Noch keine App?</h2><p>Lade zuerst SweetSpot auf dein iPhone und tippe dann noch einmal auf den Link aus der Nachricht.</p>
+<p id="mitcode" hidden>Oder öffne in der App „Rangliste“, tippe auf „Code eingeben“ und gib diesen Code ein: <strong id="code"></strong></p>
+<script>{const c=location.hash.slice(1).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);if(c.length===8){document.getElementById('auf').href='sweetspot://gruppe/'+c;document.getElementById('code').textContent=c;document.getElementById('mitcode').hidden=false}else document.getElementById('auf').textContent='Zur Startseite'}</script>
+<footer class="fuss"><a href="index.html">Startseite</a><a href="hilfe.html">Hilfe</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a></footer>
+</body></html>

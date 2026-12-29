@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SweetSpot · Halt den Ball oben</title>
+<meta name="description" content="Dein iPhone ist der Golfschläger. Halt den Ball oben, triff den Sweet Spot und schlag deine Freunde.">
+<meta name="theme-color" content="#0D261F">
+<meta property="og:title" content="SweetSpot"><meta property="og:description" content="Dein iPhone ist der Golfschläger. Wie lange hältst du den Ball oben?"><meta property="og:image" content="https://sweetspot-app.de/bilder/vorschau.jpg"><meta property="og:url" content="https://sweetspot-app.de/"><link rel="canonical" href="https://sweetspot-app.de/">
+<link rel="icon" href="bilder/icon.png"><link rel="apple-touch-icon" href="bilder/icon.png">
+<link rel="preload" href="schriften/instrument-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="schriften/schrift.css">
+<script>if(matchMedia('(prefers-reduced-motion:no-preference) and (min-height:30rem)').matches)document.documentElement.classList.add('flow')</script>
+<style>
+:root{color-scheme:dark;--nacht:#0D261F;--tief:#0A1E18;--creme:#F5EDDB;--leise:#B9C4B6;--gold:#D9B66C;--linie:#f5eddb26}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.125rem/1.6 var(--text);margin:0;color:var(--creme);background:var(--nacht);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%;height:auto}a{color:var(--gold);text-underline-offset:.18em}:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+h1,h2,h3{margin:0;font-weight:560;letter-spacing:-.036em;line-height:1.04;text-wrap:balance}h2{font-size:clamp(2.2rem,5.6vw,4rem)}h3{font-size:1.35rem;letter-spacing:-.02em;line-height:1.2}p{margin:0;text-wrap:pretty}
+.mitte{max-width:72rem;margin:0 auto;padding:0 1.25rem}.lead{color:var(--leise);font-size:clamp(1.12rem,1.7vw,1.35rem);margin-top:1.1rem;max-width:33rem}
+nav{position:absolute;inset:0 0 auto;z-index:9;display:flex;align-items:center;gap:1.6rem;padding:1.1rem max(1.25rem,calc(50vw - 36rem))}nav a{color:var(--creme);text-decoration:none;font-size:1rem;padding:.6rem 0}nav a:first-child{display:flex;align-items:center;gap:.7rem;margin-right:auto;font-weight:600;font-size:1.15rem;letter-spacing:-.02em}nav img{border-radius:9px}
+/* Ein Green für die ganze Seite. Es steht fest, nur sein Licht ändert sich beim Scrollen. */
+.welt{position:fixed;inset:0;z-index:-1;height:100lvh;background:#3E7440 url(bilder/rasen.jpg) 50% 50%/34rem}.welt::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#0000 0 18%,#0a2a1424 18% 41%,#0000 41% 64%,#0a2a1424 64% 87%,#0000 87%),linear-gradient(#0d261fb8,#0d261f00 46%,#0d261f00 70%,#0d261f99)}
+.licht{position:absolute;inset:0;background:rgb(8 38 27/.8);transition:background-color .9s}
+/* --u ist eine Längeneinheit aus der App, so stimmen Ball und Schläger im Verhältnis */
+.held{--u:min(27vw,17.5svh);--mx:50%;--my:56%;position:relative}
+.buehne{position:relative;height:100vh;height:100svh;min-height:34rem;overflow:hidden}
+.loch{position:absolute;width:calc(var(--u)*2.1);left:calc(var(--mx) - var(--u)*3.1);top:calc(var(--my) + var(--u)*1.75);max-width:none}
+.schlaeger,.schlaeger img{position:absolute}.schlaeger{left:var(--mx);top:var(--my)}.schlaeger img{width:calc(var(--u)*2.788);max-width:none;left:calc(var(--u)*-1.326);top:calc(var(--u)*-.997);opacity:0;filter:drop-shadow(calc(var(--u)*.16) calc(var(--u)*.2) calc(var(--u)*.12) #04140d80);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);transform:scale(1.08);transform-origin:47.5% 13.2%}.schlaeger img.dran{opacity:1;transform:none}
+.schlaeger .wurf,.schlaeger .ziel,.schlaeger .ball{position:absolute;border-radius:50%}
+.wurf{width:calc(var(--u)*1.1);height:calc(var(--u)*1.1);margin:calc(var(--u)*-.55);background:radial-gradient(#0009,#0000 68%)}
+.schlaeger .ball{width:calc(var(--u)*.98);margin:calc(var(--u)*-.49);left:0;top:0;opacity:1;filter:none;transition:none;transform:scale(1.02);transform-origin:50% 50%}
+.ziel{width:calc(var(--u)*1.1);height:calc(var(--u)*1.1);margin:calc(var(--u)*-.55);border:max(2px,calc(var(--u)*.02)) solid var(--creme);opacity:0}
+@keyframes flug{from{transform:scale(1.02);animation-timing-function:cubic-bezier(.17,.67,.5,1)}50%{transform:scale(1.42);animation-timing-function:cubic-bezier(.5,0,.83,.33)}to{transform:scale(1.02)}}
+@keyframes weit{from,to{transform:none;opacity:.9;animation-timing-function:cubic-bezier(.17,.67,.5,1)}50%{transform:translate(48%,48%) scale(1.3);opacity:.5;animation-timing-function:cubic-bezier(.5,0,.83,.33)}}
+@keyframes ring{0%,50%{transform:scale(2.05);opacity:0}100%{transform:scale(1);opacity:.95}}
+.flow .ball{animation:flug 1.15s infinite}.flow .wurf{animation:weit 1.15s infinite}.flow .ziel{animation:ring 1.15s infinite}.flow .ruht *{animation-play-state:paused}
+.titel{position:absolute;z-index:3;inset:clamp(5rem,11svh,8rem) 0 auto;text-align:center;padding:0 1.25rem}h1{font-size:clamp(2.9rem,8.4vw,6rem);text-shadow:0 2px 24px #0a1e1859}.titel p{font-size:clamp(1.12rem,2vw,1.4rem);margin:.8rem auto 0;max-width:30rem;line-height:1.4;text-shadow:0 1px 14px #0a1e18a6}
+.bald{display:inline-block;background:var(--creme);color:var(--nacht);font-weight:600;border-radius:99px;padding:.8rem 1.6rem;font-size:1.05rem;text-shadow:none}.unten{position:absolute;z-index:3;left:0;right:0;bottom:clamp(1.6rem,5svh,3rem);text-align:center}
+.namen{position:absolute;z-index:3;inset:clamp(5rem,11svh,8rem) 0 auto;margin:0;padding:0 1.25rem;list-style:none;text-align:center;display:none}.namen li{grid-area:1/1;opacity:0;transition:opacity .25s;text-shadow:0 2px 24px #0a1e1880}.namen li.dran{opacity:1}.namen b{display:block;font-weight:560;font-size:clamp(3rem,8.4vw,6rem);letter-spacing:-.036em;line-height:1.04}.namen span{display:block;margin-top:.7rem;font-size:clamp(1.12rem,2vw,1.4rem)}
+.flow .held{height:270vh;height:270svh}.flow .buehne{position:sticky;top:0}.flow .namen{display:grid}.flow .titel,.flow .unten{transition:opacity .3s}.flow .weg .titel,.flow .weg .unten{opacity:0;visibility:hidden}.flow .held:not(.weg) .namen{opacity:0}
+/* Akte: Jeder bleibt stehen, während --p von 0 bis 1 läuft. --e läuft schon beim Hereinkommen. */
+.akt{--p:1;--e:1;position:relative}.fest{display:flex;align-items:center;padding:5rem 0;overflow:clip}.fest>.mitte{width:100%}
+.flow .akt{height:calc(var(--h)*1vh);height:calc(var(--h)*1svh)}.flow .fest{position:sticky;top:0;height:100vh;height:100svh;padding:clamp(1.5rem,5svh,4rem) 0}
+.zwei{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(2rem,7vw,6rem);align-items:center}
+.handy{--b:min(20rem,36svh);width:var(--b);margin:0 auto;background:#05100c;border:1px solid #f5eddb55;border-radius:calc(var(--b)*.15);padding:calc(var(--b)*.026);box-shadow:0 30px 70px #0009}.handy img,.handy video{width:100%;border-radius:calc(var(--b)*.127)}
+.raum{perspective:70rem}
+.uhr{font-size:clamp(4.6rem,15vw,11rem);line-height:.95;letter-spacing:-.06em;font-weight:500;font-variant-numeric:tabular-nums;margin-bottom:1.1rem}
+.flow .film .handy{transform:translateY(calc((1 - var(--e))*30svh)) rotateX(calc((1 - var(--e))*48deg + (1 - var(--p))*14deg)) rotateY(calc((1 - var(--p))*-24deg)) scale(calc(.86 + var(--p)*.2))}
+.knopf{font:600 1.05rem/1 var(--text);color:var(--creme);background:none;border:1px solid #f5eddb66;border-radius:99px;padding:.95rem 1.5rem;margin-top:1.6rem;cursor:pointer}.knopf:hover{background:#f5eddb1a}
+/* So geht's: ein iPhone im Raum, das sich mit dem Scrollen dreht */
+.schritte{list-style:none;padding:0;margin:clamp(1rem,3svh,2.4rem) 0 0;display:grid;gap:1.6rem}.schritte p{color:var(--leise);margin-top:.4rem;max-width:30rem}.schritte h3{font-size:clamp(1.5rem,3vw,2.1rem)}
+.flow .schritte li{grid-area:1/1;opacity:0;transform:translateY(1.4rem);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}.flow .schritte li.dran{opacity:1;transform:none}
+.geraet{--b:min(20rem,37svh);--rx:26deg;--ry:0deg;--bx:0;--z:0;--ring:1;position:relative;width:var(--b);height:calc(var(--b)*2.06);margin:0 auto;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry))}
+.glas{position:absolute;inset:0;border-radius:calc(var(--b)*.15);border:calc(var(--b)*.03) solid #05100c;outline:1px solid #f5eddb66;overflow:hidden;background:#3E7440 url(bilder/rasen.jpg) 50%/18rem;box-shadow:0 0 60px #0007}.glas img{position:absolute;width:88%;max-width:none;left:8%;top:28%;filter:drop-shadow(5px 8px 6px #04140d80)}
+.glas i{position:absolute;left:50%;top:44.5%;width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#000a,#0000 68%);transform:translate(-50%,-50%) translate(calc(var(--bx)*1% + var(--z)*22%),calc(var(--z)*26%))}
+.geraet .kugel,.geraet .kreis{position:absolute;left:33%;top:36.2%;width:34%;border-radius:50%}.geraet .kugel{transform:translateX(calc(var(--bx)*1%)) translateZ(calc(var(--b)*(.17 + var(--z)*.55)))}.geraet .kreis{aspect-ratio:1;border:3px solid var(--creme);transform:translateZ(calc(var(--b)*.17)) scale(var(--ring));opacity:0}
+/* Rangliste, in der man beim Scrollen aufsteigt */
+.tafel{list-style:none;margin:0 auto;padding:0;width:100%;max-width:27rem;display:grid;gap:.5rem}.tafel li{display:flex;align-items:center;gap:.9rem;height:clamp(2.9rem,7svh,3.9rem);padding:0 1.2rem;border-radius:1rem;background:#0b261dcc;font-weight:560;font-size:1.15rem}.tafel i{font-style:normal;color:var(--leise);width:1.2rem;font-variant-numeric:tabular-nums}.tafel b{margin-left:auto;font-weight:560;font-variant-numeric:tabular-nums}.tafel .ich{background:var(--creme);color:var(--nacht)}.tafel .ich i{color:inherit}
+.flow .tafel li{transition:transform .5s cubic-bezier(.3,1.25,.4,1)}.flow .tafel .ich{z-index:1;position:relative;box-shadow:0 14px 34px #0007}
+.meldung{max-width:27rem;margin:0 auto .9rem;padding:.8rem 1.1rem;border-radius:1.2rem;background:#f5eddbf2;color:var(--nacht);font-size:1rem;line-height:1.35;display:flex;gap:.8rem;align-items:center;box-shadow:0 14px 34px #0007}.meldung img{border-radius:9px;flex:none}.meldung b{display:block;font-weight:600}
+.flow .meldung{opacity:0;transform:translateY(-2.4rem) scale(.94);transition:opacity .3s,transform .5s cubic-bezier(.2,1.3,.4,1)}.flow .meldung.da{opacity:1;transform:none}
+.liste{list-style:none;padding:0;margin:1.5rem 0 0;max-width:33rem}.liste li{padding:.8rem 0;border-top:1px solid var(--linie);color:var(--leise)}.liste b{color:var(--creme);font-weight:600}
+/* Sieben Tage, sieben Bälle */
+.woche{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(.35rem,1.4vw,1.4rem);list-style:none;padding:0;margin:clamp(1.6rem,6svh,4rem) 0 clamp(1.2rem,4svh,2.6rem)}.woche li{text-align:center;color:var(--leise);font-size:1rem}.woche span{display:block;position:relative;aspect-ratio:1;border-radius:50%;background:#04140d73;box-shadow:inset 0 4px 12px #0009;margin-bottom:.6rem}.woche img{position:absolute;inset:4%;width:92%;filter:drop-shadow(0 8px 10px #0008)}
+.flow .woche img{opacity:0;transform:translateY(-55svh) rotate(-200deg);transition:transform .7s cubic-bezier(.35,1.35,.5,1),opacity .15s}.flow .woche .da img{opacity:1;transform:none}.woche .da,.woche li:last-child{color:var(--creme)}
+.tage .liste{display:grid;grid-template-columns:repeat(3,1fr);gap:0 2.4rem;max-width:none;margin:0}
+.band{padding:clamp(5rem,14svh,9rem) 0}.flow .auf{opacity:var(--e);transform:translateY(calc((1 - var(--e))*5rem))}
+/* Schluss: der Ball rollt ins Loch */
+.schluss .fest{min-height:34rem}.gruen{--g:min(62vw,34svh);position:absolute;left:50%;top:34%;width:0;height:0}.gruen .becher{position:absolute;width:var(--g);max-width:none;left:calc(var(--g)*-.5);top:calc(var(--g)*-.5)}.gruen .roll{--w:calc(var(--g)*.36);position:absolute;width:var(--w);max-width:none;left:calc(var(--w)*-.5);top:calc(var(--w)*-.5);filter:drop-shadow(8px 12px 8px #04140d80)}
+.ende{position:absolute;left:0;right:0;top:57%;text-align:center;padding:0 1.25rem;text-shadow:0 2px 24px #0a1e1880}.ende .lead{margin:.9rem auto 1.5rem;color:var(--creme)}html:not(.flow) .schluss .fest{min-height:max(42rem,100svh)}.flow .ende{opacity:calc((var(--p) - .62)*5);transform:translateY(calc((1 - var(--p))*4rem))}
+.fragen{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(1.5rem,6vw,5rem)}details{border-top:1px solid var(--linie)}details:last-child{border-bottom:1px solid var(--linie)}summary{position:relative;cursor:pointer;list-style:none;font-weight:600;font-size:1.18rem;line-height:1.4;padding:1.1rem 2.4rem 1.1rem 0}summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:.2rem;top:.66rem;font-size:1.7rem;font-weight:400;color:var(--gold)}details[open] summary::after{content:"–"}details p{color:var(--leise);padding-bottom:1.3rem}
+footer{position:relative;background:var(--nacht);padding:1.6rem max(1.25rem,calc(50vw - 36rem)) 2.6rem;display:flex;flex-wrap:wrap;gap:.2rem 1.6rem}footer a{color:var(--creme);text-decoration:none;padding:.5rem 0;font-size:1rem}
+@media(min-width:60rem) and (min-aspect-ratio:1/1){.held{--u:min(15vw,25svh);--mx:69%;--my:44%}.titel,.namen{inset:50% auto auto max(1.25rem,calc(50vw - 36rem));transform:translateY(-58%);text-align:left;padding:0;max-width:34rem}.titel p{margin-left:0}.unten{left:max(1.25rem,calc(50vw - 36rem));right:auto;bottom:clamp(3rem,16svh,9rem)}}
+@media(max-width:52rem){.zwei,.fragen,.tage .liste{grid-template-columns:minmax(0,1fr)}.zwei{gap:clamp(1.2rem,4svh,2.4rem)}nav a:nth-child(2){display:none}.handy{--b:min(15rem,25svh)}.geraet{--b:min(12.5rem,22svh)}.film .knopf{margin-top:1rem;padding:.8rem 1.3rem}.film .lead{display:none}.uhr{font-size:clamp(4rem,11svh,6rem);margin-bottom:.4rem}.so .raum{order:-1}.schritte{margin-top:.8rem}.gruppe .liste li:nth-child(n+2){display:none}.gruppe .liste{margin-top:.8rem}.gruppe .lead{margin-top:.7rem}.woche{grid-template-columns:repeat(7,1fr)}}
+@media(max-width:52rem) and (max-height:46rem){.gruppe .liste{display:none}.tafel li{height:2.7rem}.woche+.liste li:nth-child(n+3){display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav><a href="index.html"><img src="bilder/icon.png" width="38" height="38" alt="">SweetSpot</a><a href="#so">So geht’s</a><a href="hilfe.html">Hilfe</a></nav>
+<div class="welt" aria-hidden="true"><div class="licht"></div></div>
+<header class="held"><div class="buehne"><img class="loch" src="bilder/loch.png" width="512" height="512" alt="">
+<div class="schlaeger"><img class="dran" src="bilder/schlaeger-1.png" width="612" height="1657" fetchpriority="high" alt="Ein Golfschläger von oben, darauf springt ein Golfball"><img src="bilder/schlaeger-2.png" width="612" height="1657" alt=""><img src="bilder/schlaeger-3.png" width="612" height="1657" alt=""><img src="bilder/schlaeger-4.png" width="612" height="1657" alt=""><img src="bilder/schlaeger-5.png" width="612" height="1657" alt=""><i class="wurf"></i><i class="ziel"></i><img class="ball" src="bilder/ball.png" width="261" height="261" alt=""></div>
+<div class="titel"><h1>Halt den Ball oben</h1><p>Dein iPhone ist der Golfschläger. Neig es leicht und bleib ruhig.</p></div><div class="unten"><span class="bald">Bald im App Store</span></div>
+<ol class="namen"><li><b>Driver</b><span>Groß und gutmütig. Damit fängt jeder an.</span></li><li><b>Holz 3</b><span>Nach 15 Sekunden wird die Fläche flacher.</span></li><li><b>Hybrid</b><span>Nach 30 Sekunden. Und der Wind frischt auf.</span></li><li><b>Eisen 7</b><span>50 Sekunden. Jetzt zählt jede Bewegung.</span></li><li><b>Wedge</b><span>75 Sekunden. So weit kommen nur wenige.</span></li></ol></div></header>
+<main>
+<section class="akt film" style="--h:260" data-licht="8 38 27/.78"><div class="fest"><div class="mitte zwei"><div><p class="uhr" aria-hidden="true">0:58,4</p><h2>Eine Runde dauert selten eine Minute</h2><p class="lead">Und danach willst du sofort noch eine. Der goldene Punkt bringt Extrapunkte, und mit jedem Treffer in Folge werden es mehr.</p><button class="knopf" type="button" hidden>Film mit Ton ansehen</button></div>
+<div class="raum"><div class="handy"><video src="bilder/film.mp4" poster="bilder/film.jpg" width="540" height="1170" muted loop playsinline preload="none" aria-label="Eine Runde SweetSpot vom Driver bis zum Wedge"></video></div></div></div></div></section>
+<section class="akt so" id="so" style="--h:420" data-licht="9 52 54/.74"><div class="fest"><div class="mitte zwei"><div><h2>In zehn Sekunden erklärt</h2><ol class="schritte">
+<li class="dran"><h3>Halt es bequem</h3><p>Halt das iPhone so, dass du alles gut siehst. Wie du es beim Start hältst, gilt als gerade.</p></li>
+<li><h3>Neigen lenkt</h3><p>Der Ball springt von selbst. Läuft er nach rechts weg, neig das iPhone leicht nach links.</p></li>
+<li><h3>Auf den Ring achten</h3><p>Schließt er sich um den Ball, landet er. Genau dann zählt deine Neigung.</p></li></ol></div>
+<div class="raum" aria-hidden="true"><div class="geraet"><div class="glas"><img src="bilder/schlaeger-1.png" width="612" height="1657" loading="lazy" alt=""><i></i></div><span class="kreis"></span><img class="kugel" src="bilder/ball.png" width="261" height="261" alt=""></div></div></div></div></section>
+<section class="akt gruppe" style="--h:380" data-licht="16 74 44/.66"><div class="fest"><div class="mitte zwei"><div><h2>Schlag deine Freunde</h2><p class="lead">Leg eine Gruppe an und lad deine Freunde per WhatsApp ein. Jede Woche beginnt die Rangliste neu.</p><ul class="liste"><li><b>Sofort Bescheid.</b> Überholt dich jemand, meldet sich dein iPhone.</li><li><b>Herausfordern.</b> Ein Tipp, und die ganze Gruppe kennt dein Ergebnis.</li><li><b>Weltweit.</b> Über Game Center misst du dich mit allen anderen.</li></ul></div>
+<div><div class="meldung"><img src="bilder/icon.png" width="38" height="38" loading="lazy" alt=""><span><b>Das liest Tom</b>Alex stößt Tom von Platz 1: 848 Punkte. Hol ihn dir zurück!</span></div><ol class="tafel"><li class="ich" data-n="0"><i>1</i>Alex (du)<b>848</b></li><li data-n="822"><i>2</i>Tom<b>822</b></li><li data-n="638"><i>3</i>Anna<b>638</b></li><li data-n="414"><i>4</i>Jonas<b>414</b></li><li data-n="221"><i>5</i>Mia<b>221</b></li></ol></div></div></div></section>
+<section class="akt tage" style="--h:320" data-licht="7 44 40/.8"><div class="fest"><div class="mitte"><h2><span class="zahl">7 Tage</span> in Folge</h2><p class="lead">Jeden Tag eine Runde, und deine Serie wächst. Reißen soll sie nicht.</p><ol class="woche" aria-hidden="true"><li class="da"><span><img src="bilder/ball.png" width="261" height="261" loading="lazy" alt=""></span>Mo</li><li class="da"><span><img src="bilder/ball.png" width="261" height="261" loading="lazy" alt=""></span>Di</li><li class="da"><span><img src="bilder/ball.png" width="261" height="261" loading="lazy" alt=""></span>Mi</li><li class="da"><span><img src="bilder/ball.png" width="261" height="261" loading="lazy" alt=""></span>Do</li><li class="da"><span><img src="bilder/ball.png" width="261" height="261" loading="lazy" alt=""></span>Fr</li><li class="da"><span><img src="bilder/ball.png" width="261" height="261" loading="lazy" alt=""></span>Sa</li><li class="da"><span><img src="bilder/ball.png" width="261" height="261" loading="lazy" alt=""></span>So</li></ol><ul class="liste"><li><b>Drei Aufgaben am Tag.</b> Und 18 Abzeichen zum Sammeln.</li><li><b>Neue Farben.</b> Mit jedem Level schaltest du Schläger und Bälle frei.</li><li><b>Fair.</b> Sie sehen nur anders aus. Kein Schläger spielt sich leichter.</li></ul></div></div></section>
+<section class="band akt0" data-licht="8 38 27/.84"><div class="mitte fragen auf"><h2>Gut zu wissen</h2><div>
+<details open><summary>Muss ich Golf spielen können?</summary><p>Nein. Du brauchst nur eine ruhige Hand.</p></details>
+<details><summary>Was kostet SweetSpot?</summary><p>Nichts. Es gibt keine Käufe und keine Werbung.</p></details>
+<details><summary>Kann ich allein spielen?</summary><p>Ja, ohne Anmeldung und ohne Internet. Die Anmeldung mit Apple brauchst du nur für Gruppen.</p></details>
+<details><summary>Welche Geräte brauchen wir?</summary><p>Ein iPhone mit iOS 17 oder neuer. Mit Android geht es nicht.</p></details>
+<details><summary>Kann mein iPhone dabei herunterfallen?</summary><p>Du neigst es nur leicht und brauchst keinen Ruck. Halt es mit beiden Händen fest und achte darauf, dass um dich herum Platz ist.</p></details>
+<details><summary>Was passiert mit meinen Daten?</summary><p>Spielst du allein, bleibt alles auf deinem iPhone. In Gruppen liegen dein Spielername und deine Punkte in iCloud. Mehr steht im <a href="datenschutz.html">Datenschutz</a>.</p></details>
+</div></div></section>
+<section class="akt schluss" style="--h:260" data-licht="8 38 27/.12"><div class="fest"><div class="gruen" aria-hidden="true"><img class="becher" src="bilder/loch.png" width="512" height="512" loading="lazy" alt=""><img class="roll" src="bilder/ball.png" width="261" height="261" loading="lazy" alt=""></div><div class="ende"><h2>Wie lange schaffst du es?</h2><p class="lead">SweetSpot kommt bald aufs iPhone.</p><span class="bald">Bald im App Store</span></div></div></section>
+</main>
+<footer><a href="hilfe.html">Hilfe</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a><a href="mailto:golfappsupport@icloud.com">Kontakt</a></footer>
+<script>{const d=document,flow=d.documentElement.classList.contains('flow'),q=s=>d.querySelector(s),qa=s=>[...d.querySelectorAll(s)],v=q('video'),k=q('.knopf');
+if(flow){const klemm=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),teil=(p,a,b)=>klemm((p-a)/(b-a)),weich=x=>x*x*(3-2*x),txt=(e,t)=>{if(e.textContent!==t)e.textContent=t};
+const held=q('.held'),bild=qa('.schlaeger>img:not(.ball)'),name=qa('.namen li'),uhr=q('.uhr'),schritt=qa('.schritte li'),ger=q('.geraet'),kreis=q('.kreis'),reihe=qa('.tafel li'),ich=q('.ich'),meld=q('.meldung'),tag=qa('.woche li'),zahl=q('.zahl'),roll=q('.roll'),licht=q('.licht'),teile=[held,...qa('main>section')];
+const setz=(e,o)=>{for(const n in o)e.style.setProperty(n,o[n])};let alt=-1,farbe='';
+const spiel={held(p){const weg=p>.05,i=klemm((p-.05)/.95*5|0,0,4);held.classList.toggle('weg',weg);if(i!==alt){alt=i;for(const l of[bild,name])l.forEach((b,n)=>b.classList.toggle('dran',n===i))}return`11 42 42/${i*.12}`},
+film(p){const t=teil(p,0,.8)*58.4;txt(uhr,'0:'+t.toFixed(1).padStart(4,'0').replace('.',','))},
+so(p){const i=p<.34?0:p<.7?1:2;schritt.forEach((l,n)=>l.classList.toggle('dran',n===i));
+const auf=weich(teil(p,0,.3)),w=teil(p,.34,.68),n=Math.sin(w*Math.PI*2)*(w<1?1:0),s=teil(p,.7,.96),h=s?Math.abs(Math.cos(s*Math.PI*1.5)):0,r=s?1.14+h*1.1:2.1;
+setz(ger,{'--rx':66-auf*44+'deg','--ry':n*24+'deg','--bx':n*46,'--z':h,'--ring':r});kreis.style.opacity=s?1-h*.85:0;kreis.style.borderColor=s>.97||h<.06?'#D9B66C':'#F5EDDB'},
+gruppe(p){const n=Math.round(121+weich(teil(p,.04,.8))*727);ich.dataset.n=n;txt(ich.lastChild,''+n);const hoehe=reihe[1].offsetTop-reihe[0].offsetTop;[...reihe].sort((a,b)=>b.dataset.n-a.dataset.n).forEach((l,j)=>{txt(l.firstChild,''+(j+1));l.style.transform=`translateY(${(j-reihe.indexOf(l))*hoehe}px)`});meld.classList.toggle('da',n>822)},
+tage(p){const n=klemm(1+Math.floor(teil(p,0,.82)*6.99),1,7);tag.forEach((l,j)=>l.classList.toggle('da',j<n));txt(zahl,n+(n>1?' Tage':' Tag'))},
+schluss(p){const x=teil(p,0,.52),a=1-(1-x)**2,f=weich(teil(p,.5,.62));roll.style.transform=`translate(${(1-a)*-62}vw,${(1-a)*52}svh) rotate(${a*620}deg) scale(${1-f*.22})`;roll.style.filter=`brightness(${1-f*.5})`}};
+let soft=scrollY,vor=0,laeuft=false;
+const bildlauf=t=>{const dt=vor?Math.min(.05,(t-vor)/1e3):.016,ziel=scrollY,vh=innerHeight;vor=t;soft+=(ziel-soft)*(1-Math.exp(-dt*11));if(Math.abs(ziel-soft)<.4)soft=ziel;
+const m=teile.map(e=>[e.offsetTop,e.offsetHeight]);let neu='';
+teile.forEach((e,i)=>{const[o,h]=m[i];if(soft+vh<o-vh*.3||soft>o+h+vh*.3)return;const p=klemm((soft-o)/Math.max(1,h-vh)),ein=klemm((soft+vh-o)/vh);setz(e,{'--p':p.toFixed(4),'--e':ein.toFixed(4)});const art=Object.keys(spiel).find(a=>e.classList.contains(a)),r=art&&spiel[art](p);if(soft+vh*.55>=o)neu=e.dataset.licht||r||neu});
+if(neu&&neu!==farbe){farbe=neu;licht.style.backgroundColor=`rgb(${neu})`}
+if(soft!==scrollY)requestAnimationFrame(bildlauf);else{laeuft=false;vor=0}};
+const los=()=>{if(!laeuft){laeuft=true;requestAnimationFrame(bildlauf)}};addEventListener('scroll',los,{passive:true});addEventListener('resize',los);
+teile.forEach(e=>{const a=Object.keys(spiel).find(a=>e.classList.contains(a));if(a)spiel[a](0);setz(e,{'--p':0,'--e':e===held?1:0})});los();
+new IntersectionObserver(l=>q('.schlaeger').classList.toggle('ruht',!l[0].isIntersecting)).observe(held)}
+let ton=false;if(flow)new IntersectionObserver(l=>{if(l[0].isIntersecting)v.play().catch(()=>{});else v.pause()},{threshold:.25}).observe(v);else v.controls=true;
+k.hidden=false;k.onclick=()=>{ton=!ton;v.muted=!ton;if(ton){v.currentTime=0;v.play()}k.textContent=ton?'Ton aus':'Film mit Ton ansehen'}}</script>
+</body></html>
