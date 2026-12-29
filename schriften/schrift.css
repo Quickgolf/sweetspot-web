@@ -1,0 +1,3 @@
+/* Freie Schrift (SIL Open Font License), liegt auf dem eigenen Webspace. Kein Abruf bei Google. */
+@font-face{font-family:"Instrument Sans";src:url(instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--text:"Instrument Sans",-apple-system,system-ui,sans-serif}
